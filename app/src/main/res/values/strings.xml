@@ -2,9 +2,11 @@
 <resources>
     <string name="app_name">Legenda PT-BR</string>
     <string name="pick_video">Escolher vídeo</string>
+    <string name="pick_video_processing">Processando…</string>
+    <string name="toast_wait">Ainda processando esse vídeo, aguarde…</string>
     <string name="status_idle">Escolha um vídeo em inglês para gerar a legenda em português.</string>
     <string name="status_extracting">Extraindo áudio do vídeo…</string>
-    <string name="status_transcribing">Transcrevendo a fala (inglês)…</string>
+    <string name="status_transcribing">Transcrevendo a fala (inglês)… isso pode levar alguns minutos.</string>
     <string name="status_translating">Traduzindo para português… (%1$d/%2$d)</string>
     <string name="status_done">Pronto! Toque em play para assistir com legenda.</string>
     <string name="status_error">Ocorreu um erro: %1$s</string>

@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Silhueta estilizada do Brasil, em branco, centralizada sobre o fundo
+     vermelho (ic_launcher_background.xml). Mantida dentro da área segura
+     (~66dp centrais) para não ser cortada pela máscara adaptativa. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- "tela" -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M24,34 H84 A6,6 0 0 1 90,40 V68 A6,6 0 0 1 84,74 H24 A6,6 0 0 1 18,68 V40 A6,6 0 0 1 24,34 Z" />
-    <!-- linhas de legenda, cor de destaque -->
-    <path
-        android:fillColor="#FFC107"
-        android:pathData="M28,46 H68 V52 H28 Z" />
-    <path
-        android:fillColor="#FFC107"
-        android:pathData="M28,58 H80 V64 H28 Z" />
+        android:pathData="M35,22
+                           Q48,16 58,20
+                           Q74,26 82,34
+                           Q76,44 70,56
+                           Q76,60 78,66
+                           Q68,76 54,84
+                           Q38,78 28,62
+                           Q20,50 22,40
+                           Q26,28 35,22 Z" />
 </vector>

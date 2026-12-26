@@ -48,15 +48,17 @@ function(build_library target_name)
         set(GGML_COMPILE_OPTIONS                      -mfpu=neon-vfpv4)
     endif ()
 
-    if (NOT ${CMAKE_BUILD_TYPE} STREQUAL "Debug")
-        target_compile_options(${target_name} PRIVATE -O3)
-        target_compile_options(${target_name} PRIVATE -fvisibility=hidden -fvisibility-inlines-hidden)
-        target_compile_options(${target_name} PRIVATE -ffunction-sections -fdata-sections)
+    # Sempre otimizado, mesmo em builds "debug" do Android: a transcrição em
+    # tempo real depende de código nativo rápido, e um build de app para
+    # instalação manual (sideload) normalmente usa o variant "debug" do
+    # Gradle (assinatura automática), o que não deve significar C++ lento.
+    target_compile_options(${target_name} PRIVATE -O3)
+    target_compile_options(${target_name} PRIVATE -fvisibility=hidden -fvisibility-inlines-hidden)
+    target_compile_options(${target_name} PRIVATE -ffunction-sections -fdata-sections)
 
-        target_link_options(${target_name} PRIVATE -Wl,--gc-sections)
-        target_link_options(${target_name} PRIVATE -Wl,--exclude-libs,ALL)
-        target_link_options(${target_name} PRIVATE -flto)
-    endif ()
+    target_link_options(${target_name} PRIVATE -Wl,--gc-sections)
+    target_link_options(${target_name} PRIVATE -Wl,--exclude-libs,ALL)
+    target_link_options(${target_name} PRIVATE -flto)
 
     if (GGML_HOME)
         FetchContent_Declare(ggml SOURCE_DIR ${GGML_HOME})
