@@ -7,9 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: TradutorDeImagens-Android/TradutorAndroid
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -20,7 +19,10 @@ jobs:
 
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools'
+          packages: |
+            platform-tools
+            ndk;26.1.10909125
+            cmake;3.22.1
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -31,5 +33,15 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TradutorDeImagens-apk
-          path: TradutorDeImagens-Android/TradutorAndroid/app/build/outputs/apk/debug/*.apk
+          name: legenda-ptbr-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish release with download link
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Build mais recente"
+          body: "APK gerado automaticamente a partir do commit ${{ github.sha }}."
+          make_latest: true
+          files: app/build/outputs/apk/debug/*.apk

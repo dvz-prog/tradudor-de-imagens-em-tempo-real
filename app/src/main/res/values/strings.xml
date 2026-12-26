@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Legenda PT-BR</string>
+    <string name="pick_video">Escolher vídeo</string>
+    <string name="status_idle">Escolha um vídeo em inglês para gerar a legenda em português.</string>
+    <string name="status_extracting">Extraindo áudio do vídeo…</string>
+    <string name="status_transcribing">Transcrevendo a fala (inglês)…</string>
+    <string name="status_translating">Traduzindo para português… (%1$d/%2$d)</string>
+    <string name="status_done">Pronto! Toque em play para assistir com legenda.</string>
+    <string name="status_error">Ocorreu um erro: %1$s</string>
+    <string name="export_srt">Exportar .srt</string>
+    <string name="no_segments">Nenhuma fala foi reconhecida nesse vídeo.</string>
+</resources>
