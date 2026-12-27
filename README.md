@@ -14,6 +14,13 @@ instalação):
 4. O vídeo toca com a legenda sincronizada por cima, e dá pra exportar tudo
    como um arquivo `.srt`.
 
+O processamento roda em um **serviço em segundo plano**: dá pra sair do app
+ou até fechá-lo que ele continua trabalhando, com uma notificação de
+progresso (e um botão de cancelar). Quando termina, uma notificação avisa
+que o vídeo está pronto. Todo vídeo processado fica salvo no **histórico**
+(tela acessível pelo botão "Histórico"), de onde dá para reabrir, apagar ou
+baixar o vídeo original para a galeria do aparelho.
+
 ## Baixar o APK já pronto
 
 A cada push na branch `main`, o GitHub Actions compila o app automaticamente
@@ -45,7 +52,15 @@ O APK sai em `app/build/outputs/apk/debug/`.
   bem para fala clara em inglês, mas pode errar em áudio ruim, sotaques
   fortes ou múltiplas pessoas falando ao mesmo tempo.
 - Vídeos longos podem demorar para processar, pois tudo roda no próprio
-  celular (sem nuvem).
+  celular (sem nuvem). O áudio é processado em blocos de ~30s (progresso
+  real a cada bloco) e há um limite de tempo total de segurança: se travar
+  de verdade por algum motivo, o app desiste com uma mensagem de erro em
+  vez de ficar parado indefinidamente.
+- Em aparelhos com otimização de bateria agressiva (ex: Xiaomi/MIUI,
+  alguns Samsung/Huawei), o sistema pode encerrar o app em segundo plano
+  mesmo com a notificação de progresso visível. Se isso acontecer, libere o
+  app da otimização de bateria / ative "início automático" nas
+  configurações do aparelho.
 - É necessário conexão com a internet apenas na primeira vez que o app
   traduzir algo, para o Google Play Services baixar o modelo de tradução
   inglês→português (depois disso funciona offline).

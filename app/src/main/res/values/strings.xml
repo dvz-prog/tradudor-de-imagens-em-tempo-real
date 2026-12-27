@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Legenda PT-BR</string>
     <string name="pick_video">Escolher vídeo</string>
-    <string name="pick_video_processing">Processando…</string>
+    <string name="pick_video_processing">Processando em segundo plano…</string>
     <string name="toast_wait">Ainda processando esse vídeo, aguarde…</string>
     <string name="status_idle">Escolha um vídeo em inglês para gerar a legenda em português.</string>
     <string name="status_extracting">Extraindo áudio do vídeo…</string>
@@ -10,6 +10,19 @@
     <string name="status_translating">Traduzindo para português… (%1$d/%2$d)</string>
     <string name="status_done">Pronto! Toque em play para assistir com legenda.</string>
     <string name="status_error">Ocorreu um erro: %1$s</string>
+    <string name="status_cancelled">Processamento cancelado.</string>
     <string name="export_srt">Exportar .srt</string>
     <string name="no_segments">Nenhuma fala foi reconhecida nesse vídeo.</string>
+    <string name="open_history">Histórico</string>
+    <string name="history_title">Histórico</string>
+    <string name="history_empty">Nenhum vídeo processado ainda.</string>
+    <string name="history_delete">Apagar</string>
+    <string name="history_download">Baixar p/ galeria</string>
+    <string name="history_download_success">Vídeo salvo na galeria.</string>
+    <string name="history_download_failure">Não foi possível salvar na galeria.</string>
+    <string name="history_delete_confirm_title">Apagar do histórico?</string>
+    <string name="history_delete_confirm_message">Isso remove o vídeo e a legenda salvos no app. Não afeta uma cópia já baixada para a galeria.</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Apagar</string>
+    <string name="status_processing_background">Processando: %1$s</string>
 </resources>

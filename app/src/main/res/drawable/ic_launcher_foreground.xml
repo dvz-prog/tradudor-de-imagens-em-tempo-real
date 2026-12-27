@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Silhueta estilizada do Brasil, em branco, centralizada sobre o fundo
-     vermelho (ic_launcher_background.xml). Mantida dentro da área segura
-     (~66dp centrais) para não ser cortada pela máscara adaptativa. -->
+<!-- Gato preto sentado, centralizado sobre o fundo vermelho
+     (ic_launcher_background.xml). Mantido dentro da área segura
+     (~66dp centrais) para não ser cortado pela máscara adaptativa. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M35,22
-                           Q48,16 58,20
-                           Q74,26 82,34
-                           Q76,44 70,56
-                           Q76,60 78,66
-                           Q68,76 54,84
-                           Q38,78 28,62
-                           Q20,50 22,40
-                           Q26,28 35,22 Z" />
+        android:fillColor="#000000"
+        android:pathData="M40,34 L46,16 L54,33 Z
+                           M54,33 L62,16 L68,34 Z
+                           M41,40 A13,12 0 1,0 67,40 A13,12 0 1,0 41,40 Z
+                           M31,68 A23,21 0 1,0 77,68 A23,21 0 1,0 31,68 Z
+                           M73,80 Q94,74 90,52 Q88,40 77,41 Q86,44 85,53 Q85,66 71,75 Z" />
 </vector>
