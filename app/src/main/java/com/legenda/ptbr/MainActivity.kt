@@ -60,12 +60,18 @@ class MainActivity : AppCompatActivity() {
     private var bound = false
     private var processingStartMs = 0L
 
+    private var stateCollectorJob: kotlinx.coroutines.Job? = null
+
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val s = (binder as TranscriptionService.LocalBinder).service
             service = s
             bound = true
-            lifecycleScope.launch {
+            // onStart/onStop faz bind/unbind a cada vez que o app volta para
+            // primeiro plano; sem cancelar o coletor anterior, cada ciclo
+            // empilhava mais um observador do mesmo StateFlow.
+            stateCollectorJob?.cancel()
+            stateCollectorJob = lifecycleScope.launch {
                 s.state.collect { state -> applyServiceState(state) }
             }
         }
@@ -73,6 +79,8 @@ class MainActivity : AppCompatActivity() {
         override fun onServiceDisconnected(name: ComponentName?) {
             bound = false
             service = null
+            stateCollectorJob?.cancel()
+            stateCollectorJob = null
         }
     }
 
@@ -226,6 +234,13 @@ class MainActivity : AppCompatActivity() {
                     progressSpinner.visibility = View.GONE
                     progressTranslate.visibility = View.GONE
                     id?.let { loadResultFromHistory(it) }
+                } else {
+                    // Nenhum job em andamento e esta Activity não iniciou
+                    // nenhum: se há algo "processando" no histórico, é
+                    // porque o serviço anterior morreu (processo encerrado
+                    // pelo sistema/fabricante) antes de terminar. Marca como
+                    // erro em vez de deixar "processando" para sempre.
+                    HistoryStore.markStaleProcessingAsError()
                 }
             }
             is ServiceState.Running -> {
